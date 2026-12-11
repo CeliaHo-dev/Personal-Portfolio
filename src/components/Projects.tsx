@@ -97,7 +97,9 @@ export default function Projects() {
                                                 : "object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                                             }
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/50 via-transparent to-transparent" />
+                                        {preview.overlay !== false ? (
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/50 via-transparent to-transparent" />
+                                        ) : null}
                                     </div>
                                 ) : null}
 
