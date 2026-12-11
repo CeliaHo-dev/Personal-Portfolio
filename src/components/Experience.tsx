@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 import { DATA, type Job } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -180,6 +182,20 @@ export default function Experience() {
                                     </li>
                                 ))}
                             </ul>
+
+                            {activeJob.caseStudy ? (
+                                <Link
+                                    href={activeJob.caseStudy.href}
+                                    data-telemetry-event="experience_case_study_click"
+                                    data-telemetry-label={activeJob.caseStudy.label}
+                                    data-telemetry-context={activeJob.id}
+                                    data-telemetry-section="experience"
+                                    className="group mt-6 inline-flex w-fit items-center gap-2 text-[13px] font-semibold text-purple-lt hover:text-white transition-colors"
+                                >
+                                    {activeJob.caseStudy.label}
+                                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                                </Link>
+                            ) : null}
 
                             {activeJob.badges && (
                                 <div className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-border mt-10 pb-2">

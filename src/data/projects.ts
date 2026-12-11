@@ -427,6 +427,97 @@ export const PROJECTS: Project[] = [
             },
         ],
     },
+    {
+        slug: "campaign-performance-dashboard",
+        eyebrow: "Featured Project / Internal Analytics Tool",
+        cardEyebrow: "Internal Analytics Tool",
+        title: "Campaign Performance Dashboard - From 14\u00a0Hours to\u00a02",
+        summary: "A self-built Meta x TikTok analytics and planning dashboard that cut a recurring reporting task from 14 hours to 2 hours a week across 7 brands.",
+        intro: "As Associate Manager, Media Planning at WPP Media, I saw the team losing most of a working week to the same cross-platform reporting routine. I designed and built an internal dashboard that turns raw Meta and TikTok exports into a ready-to-present performance story and a forward-looking planning tool.",
+        scopeLabel: "Shown with synthetic data. Brand names, creatives, dates, and metrics are anonymised to protect client confidentiality.",
+        executiveSummary: [
+            "Weekly performance reporting across 7 beauty brands meant pulling Meta and TikTok exports, consolidating them by hand, and rebuilding the same charts and commentary every cycle - roughly 14 hours of duplicated effort each week.",
+            "I built a single dashboard that standardises both platforms into one data model and layers six purpose-built views on top: from an executive story board to creative-level diagnostics and a budget planning simulator.",
+            "The tool was rolled out to a 3-person internal team, bringing the weekly reporting workload down to about 2 hours and freeing planners to spend their time on insight and optimisation instead of copy-paste.",
+        ],
+        achievements: [
+            "Cut weekly reporting time from 14 hours to 2 hours (-86%)",
+            "Applied across 7 beauty brands within one client portfolio",
+            "Successfully deployed to a 3-person internal planning team",
+        ],
+        icon: "📊",
+        badges: ["Meta x TikTok", "Forecasting", "React / TypeScript"],
+        highlights: [
+            { value: "-86%", label: "Weekly reporting time" },
+            { value: "7", label: "Brands covered" },
+            { value: "3", label: "Teammates onboarded" },
+        ],
+        results: [
+            { value: "14h to 2h", label: "Weekly reporting", note: "Duplicated consolidation replaced by one live view" },
+            { value: "-86%", label: "Time saved", note: "Roughly 12 hours returned to the team every week" },
+            { value: "7", label: "Brands covered", note: "One standardised model across the client portfolio" },
+            { value: "3", label: "Internal users", note: "Deployed and adopted by the planning team" },
+        ],
+        sections: [
+            {
+                title: "The Bottleneck",
+                intro: "The problem was not a lack of data - it was the hours spent reshaping it.",
+                bullets: [
+                    "Meta and TikTok report in different structures, so every weekly update started with manual export, clean-up, and consolidation.",
+                    "The same charts, KPI tables, and commentary were rebuilt brand by brand, taking around 14 hours a week.",
+                    "Time spent assembling reports was time not spent on optimisation and client recommendations.",
+                ],
+            },
+            {
+                title: "What I Built",
+                bullets: [
+                    "A unified data model that normalises Meta and TikTok delivery into comparable metrics: spend, impressions, clicks, views, engagements, actions, CPM, CPC, CTR, and VTR.",
+                    "Six views for different questions: Story Board, Executive Overview, Platform Deep Dive, Brand & Objective, Creative Lab, and Planning.",
+                    "Global filters for platform, brand, objective, campaign type, date range, and creative search, plus an English / Vietnamese toggle for local and regional stakeholders.",
+                ],
+            },
+            {
+                title: "Planning Simulator",
+                bullets: [
+                    "Budget, Goal, and Creative modes turn historical benchmarks into forward-looking plans: estimate delivery from a budget, or the budget required to hit a KPI.",
+                    "Monte Carlo forecasting returns P10 / P50 / P90 ranges and target-hit probability instead of a single optimistic number.",
+                    "Creative sufficiency and fatigue checks flag pacing risk before a campaign goes live.",
+                ],
+            },
+            {
+                title: "Rollout & Impact",
+                bullets: [
+                    "Deployed to a 3-person internal team and applied across 7 brands.",
+                    "Weekly reporting dropped from 14 hours to about 2 hours, an 86% reduction in duplicated work.",
+                    "The public demo runs on synthetic data only - no backend, uploads, or client data - so the work can be shown without compromising confidentiality.",
+                ],
+            },
+        ],
+        gallery: [
+            {
+                src: "/CampaignDashboard_Preview.jpg",
+                alt: "Campaign Performance Dashboard story board view with KPI cards and monthly momentum chart",
+                caption: "The Story Board view: filters, headline KPIs, and monthly momentum in one screen. Synthetic data shown.",
+                fit: "cover",
+                surface: "light",
+            },
+        ],
+        assets: [
+            {
+                title: "Live Dashboard Demo",
+                href: "https://campaign-dashboard-smoky.vercel.app",
+                kind: "Live Demo",
+                note: "Interactive demo running on synthetic data. Explore every tab, filter, and the Planning simulator.",
+                embedUrl: "https://campaign-dashboard-smoky.vercel.app",
+            },
+            {
+                title: "Source Code on GitHub",
+                href: "https://github.com/CeliaHo-dev/CampaignDashboard",
+                kind: "External",
+                note: "Repository with the dashboard app, synthetic data pipeline, and privacy guardrails for deployment.",
+            },
+        ],
+    },
 ];
 
 export const PROJECTS_BY_SLUG = PROJECTS.reduce<Record<string, Project>>((acc, project) => {

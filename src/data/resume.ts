@@ -9,6 +9,10 @@ export interface Job {
     groupId?: string;
     groupLabel?: string;
     groupNote?: string;
+    caseStudy?: {
+        href: string;
+        label: string;
+    };
 }
 
 export interface Award {
@@ -70,7 +74,11 @@ export const DATA = {
                 "Managed overall budget & KPI phasing aligned with marketing and media objectives.",
                 "Adapted WPPOpen - an AI tool of WPP to streamline operational & daily tasks to work more effectively."
             ],
-            badges: ["Strategy", "Budget Management", "AI Tools"]
+            badges: ["Strategy", "Budget Management", "AI Tools"],
+            caseStudy: {
+                href: "/projects/campaign-performance-dashboard",
+                label: "See the dashboard",
+            },
         },
         {
             id: "wpp-planner",
