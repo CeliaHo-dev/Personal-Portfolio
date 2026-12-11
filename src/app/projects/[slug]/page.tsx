@@ -142,7 +142,9 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                                 loading="eager"
                             />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/50 via-transparent to-transparent" />
+                        {heroMedia.overlay !== false ? (
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/50 via-transparent to-transparent" />
+                        ) : null}
                     </div>
                 </div>
             ) : null}
@@ -191,7 +193,9 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                                     className={item.fit === "contain" ? "object-contain p-10" : "object-cover"}
                                     loading="lazy"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/58 via-transparent to-transparent" />
+                                {item.overlay !== false ? (
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#090507]/58 via-transparent to-transparent" />
+                                ) : null}
                             </div>
                             <div className="p-5 text-[13px] text-slate leading-[1.7]">
                                 {item.caption}

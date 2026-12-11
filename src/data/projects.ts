@@ -22,6 +22,8 @@ export interface ProjectGalleryItem {
     fit?: "cover" | "contain";
     surface?: "default" | "light" | "brand-red";
     homepageOnly?: boolean;
+    /** Set to false to skip the dark fade over screenshots that should stay crisp. */
+    overlay?: boolean;
 }
 
 export interface ProjectAsset {
@@ -429,34 +431,34 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "campaign-performance-dashboard",
-        eyebrow: "Featured Project / Internal Analytics Tool",
-        cardEyebrow: "Internal Analytics Tool",
-        title: "Campaign Performance Dashboard - From 14\u00a0Hours to\u00a02",
-        summary: "A self-built Meta x TikTok analytics and planning dashboard that cut a recurring reporting task from 14 hours to 2 hours a week across 7 brands.",
-        intro: "As Associate Manager, Media Planning at WPP Media, I saw the team losing most of a working week to the same cross-platform reporting routine. I designed and built an internal dashboard that turns raw Meta and TikTok exports into a ready-to-present performance story and a forward-looking planning tool.",
+        eyebrow: "Featured Project / Automated Reporting",
+        cardEyebrow: "Automated Reporting",
+        title: "Campaign Performance Automated Dashboard",
+        summary: "A self-built automated dashboard that turns weekly Meta and TikTok campaign data into a ready-to-present performance report, cutting weekly reporting from 14 hours to 2 across 7 brands.",
+        intro: "As Associate Manager, Media Planning at WPP Media, I saw the team losing most of a working week to the same cross-platform reporting routine. I designed and built an automated dashboard that turns raw Meta and TikTok exports into a performance report the team can present straight away.",
         scopeLabel: "Shown with synthetic data. Brand names, creatives, dates, and metrics are anonymised to protect client confidentiality.",
         executiveSummary: [
             "Weekly performance reporting across 7 beauty brands meant pulling Meta and TikTok exports, consolidating them by hand, and rebuilding the same charts and commentary every cycle - roughly 14 hours of duplicated effort each week.",
-            "I built a single dashboard that standardises both platforms into one data model and layers six purpose-built views on top: from an executive story board to creative-level diagnostics and a budget planning simulator.",
-            "The tool was rolled out to a 3-person internal team, bringing the weekly reporting workload down to about 2 hours and freeing planners to spend their time on insight and optimisation instead of copy-paste.",
+            "I built one automated dashboard that standardises both platforms into a single data model and turns it into report-ready views: headline KPIs, platform and brand breakdowns, and creative-level performance.",
+            "The dashboard was rolled out to a 3-person internal team, bringing weekly reporting down to about 2 hours and giving the team back time for analysis and optimisation instead of copy-paste.",
         ],
         achievements: [
             "Cut weekly reporting time from 14 hours to 2 hours (-86%)",
             "Applied across 7 beauty brands within one client portfolio",
-            "Successfully deployed to a 3-person internal planning team",
+            "Deployed to and adopted by a 3-person internal team",
         ],
         icon: "📊",
-        badges: ["Meta x TikTok", "Forecasting", "React / TypeScript"],
+        badges: ["Meta x TikTok", "Automated Reporting", "React / TypeScript"],
         highlights: [
             { value: "-86%", label: "Weekly reporting time" },
             { value: "7", label: "Brands covered" },
             { value: "3", label: "Teammates onboarded" },
         ],
         results: [
-            { value: "14h to 2h", label: "Weekly reporting", note: "Duplicated consolidation replaced by one live view" },
+            { value: "14h to 2h", label: "Weekly reporting", note: "Manual consolidation replaced by one automated report" },
             { value: "-86%", label: "Time saved", note: "Roughly 12 hours returned to the team every week" },
-            { value: "7", label: "Brands covered", note: "One standardised model across the client portfolio" },
-            { value: "3", label: "Internal users", note: "Deployed and adopted by the planning team" },
+            { value: "7", label: "Brands covered", note: "One standardised report across the client portfolio" },
+            { value: "3", label: "Internal users", note: "Deployed and used by the team every week" },
         ],
         sections: [
             {
@@ -471,23 +473,23 @@ export const PROJECTS: Project[] = [
             {
                 title: "What I Built",
                 bullets: [
-                    "A unified data model that normalises Meta and TikTok delivery into comparable metrics: spend, impressions, clicks, views, engagements, actions, CPM, CPC, CTR, and VTR.",
-                    "Six views for different questions: Story Board, Executive Overview, Platform Deep Dive, Brand & Objective, Creative Lab, and Planning.",
-                    "Global filters for platform, brand, objective, campaign type, date range, and creative search, plus an English / Vietnamese toggle for local and regional stakeholders.",
+                    "An automated pipeline that normalises Meta and TikTok delivery into comparable metrics: spend, impressions, clicks, views, actions, CPM, CTR, VTR, and CPA.",
+                    "One dashboard that refreshes the whole weekly report at once, instead of rebuilding charts brand by brand.",
+                    "Filters for platform, brand, objective, campaign type, date range, and creative, plus an English / Vietnamese toggle for local and regional stakeholders.",
                 ],
             },
             {
-                title: "Planning Simulator",
+                title: "What the Report Shows",
                 bullets: [
-                    "Budget, Goal, and Creative modes turn historical benchmarks into forward-looking plans: estimate delivery from a budget, or the budget required to hit a KPI.",
-                    "Monte Carlo forecasting returns P10 / P50 / P90 ranges and target-hit probability instead of a single optimistic number.",
-                    "Creative sufficiency and fatigue checks flag pacing risk before a campaign goes live.",
+                    "Story Board: headline KPIs, monthly momentum, platform split, and auto-generated callouts such as peak month and most efficient platform.",
+                    "Platform and brand views: Meta vs TikTok pacing and efficiency, plus each brand's contribution to spend, CPM, and CTR.",
+                    "Creative Lab: a leaderboard of top and bottom creatives, so the weekly review goes straight to what to scale or pause.",
                 ],
             },
             {
                 title: "Rollout & Impact",
                 bullets: [
-                    "Deployed to a 3-person internal team and applied across 7 brands.",
+                    "Deployed to a 3-person internal team and used across 7 brands.",
                     "Weekly reporting dropped from 14 hours to about 2 hours, an 86% reduction in duplicated work.",
                     "The public demo runs on synthetic data only - no backend, uploads, or client data - so the work can be shown without compromising confidentiality.",
                 ],
@@ -496,25 +498,38 @@ export const PROJECTS: Project[] = [
         gallery: [
             {
                 src: "/CampaignDashboard_Preview.jpg",
-                alt: "Campaign Performance Dashboard story board view with KPI cards and monthly momentum chart",
-                caption: "The Story Board view: filters, headline KPIs, and monthly momentum in one screen. Synthetic data shown.",
+                alt: "Campaign Performance Automated Dashboard showing headline KPIs, monthly momentum, and platform split",
+                caption: "The Story Board: headline KPIs, monthly momentum, and Meta vs TikTok split in one screen. Synthetic data shown.",
                 fit: "cover",
-                surface: "light",
+                overlay: false,
+            },
+            {
+                src: "/CampaignDashboard_BrandContribution.jpg",
+                alt: "Executive Overview with spend trend, objective mix, and brand contribution table",
+                caption: "Executive Overview: spend trend, objective mix, and each brand's contribution to spend, CPM, and CTR.",
+                fit: "cover",
+                overlay: false,
+            },
+            {
+                src: "/CampaignDashboard_CreativeLab.jpg",
+                alt: "Creative Lab with spend scatter plot and creative leaderboard",
+                caption: "Creative Lab: a creative leaderboard that shows what to scale or pause in the weekly review.",
+                fit: "cover",
+                overlay: false,
             },
         ],
         assets: [
             {
                 title: "Live Dashboard Demo",
-                href: "https://campaign-dashboard-smoky.vercel.app",
+                href: "https://media-campaign-dashboard.vercel.app",
                 kind: "Live Demo",
-                note: "Interactive demo running on synthetic data. Explore every tab, filter, and the Planning simulator.",
-                embedUrl: "https://campaign-dashboard-smoky.vercel.app",
+                note: "Interactive demo on synthetic data. Try the filters, the language toggle, and every report view.",
             },
             {
                 title: "Source Code on GitHub",
                 href: "https://github.com/CeliaHo-dev/CampaignDashboard",
-                kind: "External",
-                note: "Repository with the dashboard app, synthetic data pipeline, and privacy guardrails for deployment.",
+                kind: "Source Code",
+                note: "Repository with the dashboard app, the synthetic data pipeline, and the privacy guardrails used for deployment.",
             },
         ],
     },
