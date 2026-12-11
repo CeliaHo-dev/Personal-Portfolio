@@ -54,7 +54,7 @@ export default function Projects() {
                     </div>
                     <div className="inline-flex items-center gap-3 rounded-full bg-[rgba(255,255,255,0.03)] border border-border/60 px-4 py-2.5 text-[12px] text-muted backdrop-blur-xl w-fit">
                         <FolderKanban className="w-4 h-4 text-purple-lt" />
-                        Four proof-driven case studies, each with its own role.
+                        Five proof-driven case studies, each with its own role.
                     </div>
                 </div>
             </ScrollReveal>
@@ -63,9 +63,10 @@ export default function Projects() {
                 {PROJECTS.map((project, index) => {
                     const preview = project.gallery?.[0];
                     const useContainPreview = shouldContainPreview(preview);
+                    const isFullWidth = PROJECTS.length % 2 === 1 && index === PROJECTS.length - 1;
 
                     return (
-                        <ScrollReveal key={project.slug} delay={0.07 * index}>
+                        <ScrollReveal key={project.slug} delay={0.07 * index} className={isFullWidth ? "md:col-span-2" : undefined}>
                             <Link
                                 href={`/projects/${project.slug}`}
                                 data-telemetry-event="project_card_click"
@@ -75,7 +76,7 @@ export default function Projects() {
                                 className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-border/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02))] shadow-[0_6px_28px_rgba(0,0,0,0.14)] transition-all duration-500 hover:-translate-y-1 hover:border-purple/25 hover:shadow-[0_14px_42px_rgba(101,101,253,0.14)]"
                             >
                                 {preview ? (
-                                    <div className={`relative aspect-[4/3] md:aspect-[16/10] overflow-hidden ${getSurfaceClass(preview)}`}>
+                                    <div className={`relative shrink-0 aspect-[4/3] ${isFullWidth ? "md:aspect-[21/9]" : "md:aspect-[16/10]"} overflow-hidden ${getSurfaceClass(preview)}`}>
                                         {project.logoSrc ? (
                                             <div className={`absolute left-4 top-4 z-10 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.2)] ${getLogoSurfaceClass(project.logoSurface)}`}>
                                                 <Image

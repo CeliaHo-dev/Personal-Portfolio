@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ExternalLink, FileImage, FileText, Play } from "lucide-react";
+import { Check, ExternalLink, FileImage, FileText, MonitorPlay, Play } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { PROJECTS, PROJECTS_BY_SLUG } from "@/data/projects";
@@ -266,6 +266,58 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {project.assets.map((asset) => {
                             const isExternal = asset.href.startsWith("http");
+
+                            if (asset.kind === "Live Demo" && asset.embedUrl) {
+                                return (
+                                    <div
+                                        key={asset.href}
+                                        className="md:col-span-2 rounded-[16px] border border-border/50 bg-card p-5 transition-all duration-300 hover:border-purple/25 hover:shadow-[0_10px_34px_rgba(101,101,253,0.12)]"
+                                    >
+                                        <div className="overflow-hidden rounded-[12px] border border-border/40 bg-white">
+                                            <div className="relative pt-[62.5%]">
+                                                <iframe
+                                                    src={asset.embedUrl}
+                                                    loading="lazy"
+                                                    referrerPolicy="strict-origin-when-cross-origin"
+                                                    className="absolute inset-0 h-full w-full"
+                                                    title={asset.title}
+                                                />
+                                            </div>
+                                        </div>
+                                        <div className="mt-4 flex items-center justify-between gap-4">
+                                            <div className="flex items-center gap-3">
+                                                <div className="flex h-12 w-12 items-center justify-center rounded-[18px] bg-purple/10 text-purple-lt">
+                                                    <MonitorPlay className="w-5 h-5" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-[14px] font-bold text-white">
+                                                        {asset.title}
+                                                    </div>
+                                                    <div className="text-[11px] uppercase tracking-[1.3px] text-purple-lt mt-1">
+                                                        {asset.kind}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <Link
+                                                href={asset.href}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                data-telemetry-event="project_asset_open"
+                                                data-telemetry-label={asset.title}
+                                                data-telemetry-context={project.slug}
+                                                data-telemetry-section="project_assets"
+                                                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-purple-lt hover:text-white transition-colors"
+                                            >
+                                                Open live dashboard
+                                                <ExternalLink className="w-3.5 h-3.5" />
+                                            </Link>
+                                        </div>
+                                        <p className="mt-4 text-[13px] text-slate leading-[1.7]">
+                                            {asset.note}
+                                        </p>
+                                    </div>
+                                );
+                            }
 
                             if (asset.kind === "Video") {
                                 return (
