@@ -33,6 +33,45 @@ export interface ProjectAsset {
     embedUrl?: string;
 }
 
+export interface MediaPlanChannel {
+    channel: string;
+    share: number;
+    amount: string;
+    funnel: "Awareness" | "Consideration" | "Conversion";
+    role: string;
+    kpi: string;
+}
+
+export interface MediaPlanPhase {
+    name: string;
+    weeks: string;
+    span: number;
+    budgetShare: number;
+    focus: string;
+}
+
+export interface MediaPlanFlight {
+    channel: string;
+    /** Weekly weight from 0 (dark) to 3 (heaviest). One value per week. */
+    weights: number[];
+}
+
+export interface MediaPlanKpi {
+    stage: "Awareness" | "Consideration" | "Conversion";
+    metric: string;
+    target: string;
+    measuredBy: string;
+}
+
+export interface MediaPlan {
+    budgetLabel: string;
+    totalWeeks: number;
+    channels: MediaPlanChannel[];
+    phases: MediaPlanPhase[];
+    flighting: MediaPlanFlight[];
+    kpis: MediaPlanKpi[];
+}
+
 export interface Project {
     slug: string;
     eyebrow: string;
@@ -52,6 +91,9 @@ export interface Project {
     sections: ProjectSection[];
     gallery?: ProjectGalleryItem[];
     assets?: ProjectAsset[];
+    mediaPlan?: MediaPlan;
+    resultsHeading?: string;
+    sectionsHeading?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -429,8 +471,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "campaign-performance-dashboard",
-        eyebrow: "Featured Project / Internal Analytics Tool",
-        cardEyebrow: "Internal Analytics Tool",
+        eyebrow: "Featured Project / Analytics & Planning Tool",
+        cardEyebrow: "Analytics & Planning Tool",
         title: "Campaign Performance Dashboard - From 14\u00a0Hours to\u00a02",
         summary: "A self-built Meta x TikTok analytics and planning dashboard that cut a recurring reporting task from 14 hours to 2 hours a week across 7 brands.",
         intro: "As Associate Manager, Media Planning at WPP Media, I saw the team losing most of a working week to the same cross-platform reporting routine. I designed and built an internal dashboard that turns raw Meta and TikTok exports into a ready-to-present performance story and a forward-looking planning tool.",
@@ -446,7 +488,7 @@ export const PROJECTS: Project[] = [
             "Successfully deployed to a 3-person internal planning team",
         ],
         icon: "📊",
-        badges: ["Meta x TikTok", "Forecasting", "React / TypeScript"],
+        badges: ["Meta x TikTok", "Budget Forecasting", "React / TypeScript"],
         highlights: [
             { value: "-86%", label: "Weekly reporting time" },
             { value: "7", label: "Brands covered" },
@@ -478,10 +520,12 @@ export const PROJECTS: Project[] = [
             },
             {
                 title: "Planning Simulator",
+                intro: "Reporting looks back. The Planning tab answers the planner's forward question: what will this budget buy, and what budget does this KPI need?",
                 bullets: [
-                    "Budget, Goal, and Creative modes turn historical benchmarks into forward-looking plans: estimate delivery from a budget, or the budget required to hit a KPI.",
+                    "Budget mode estimates delivery (impressions, reach-driving views, clicks, actions) from a proposed budget using historical CPM, CTR, and VTR benchmarks.",
+                    "Goal mode works backwards from a KPI target to the budget required, so proposals start from the objective, not from last year's spend.",
                     "Monte Carlo forecasting returns P10 / P50 / P90 ranges and target-hit probability instead of a single optimistic number.",
-                    "Creative sufficiency and fatigue checks flag pacing risk before a campaign goes live.",
+                    "Creative mode checks creative sufficiency and fatigue pressure to flag pacing risk before a campaign goes live.",
                 ],
             },
             {
@@ -517,6 +561,152 @@ export const PROJECTS: Project[] = [
                 note: "Repository with the dashboard app, synthetic data pipeline, and privacy guardrails for deployment.",
             },
         ],
+    },
+    {
+        slug: "media-plan-blueprint",
+        eyebrow: "Featured Project / Media Planning & Strategy",
+        cardEyebrow: "Media Planning & Strategy",
+        title: "Media Plan Blueprint - A 12-Week Sunscreen Launch",
+        summary: "An end-to-end integrated media plan for a fictional sunscreen launch: brief, audience, channel mix, budget split, flighting, KPIs, and a test-and-learn plan.",
+        intro: "Client plans stay confidential, so I built this blueprint to show how I plan. It follows the same steps I use at WPP Media: start from the business objective, define who we need to move, choose the channel mix, phase the budget, and agree how success will be measured before a single dong is spent.",
+        scopeLabel: "Illustrative plan: the brand, brief, and benchmarks are fictional and rounded. No client data is used.",
+        executiveSummary: [
+            "The brief: launch Halo Sun, a fictional premium UV milk, into Vietnam's crowded sunscreen category ahead of summer, with a 5 billion VND budget over 12 weeks and two jobs - build fame from zero and drive first trial on TikTok Shop and Shopee.",
+            "The plan pairs a reach-led launch burst (Online Video, Meta, TikTok TopView) with creator-led proof and an always-on commerce engine, front-loading about 45% of spend into weeks 3-6 and finishing on the 5.5 mega-sale.",
+            "Every channel carries one job and one KPI, tied together by a measurement framework, a brand lift study, and three in-flight tests with clear reallocation rules at the week-6 review.",
+        ],
+        achievements: [
+            "Objective-to-KPI framework across awareness, consideration, and conversion",
+            "Channel mix and budget split across 6 channel groups with a clear role for each",
+            "12-week flighting plan with phase-level budget weighting",
+            "Test-and-learn design with pre-agreed reallocation rules",
+        ],
+        icon: "🗺️",
+        badges: ["Channel Mix", "Budget Allocation", "Flighting", "Measurement"],
+        highlights: [
+            { value: "5B ₫", label: "Plan budget" },
+            { value: "12 wks", label: "Flight length" },
+            { value: "6", label: "Channel groups" },
+        ],
+        resultsHeading: "Plan Targets",
+        results: [
+            { value: "60%", label: "Reach 1+", note: "Of urban women 18-34 in HCMC and Hanoi" },
+            { value: "35%", label: "Effective reach 3+", note: "Frequency needed for a new brand to land" },
+            { value: "+30%", label: "Brand search uplift", note: "Versus the pre-launch baseline" },
+            { value: "3.0x", label: "Commerce ROAS", note: "TikTok Shop and Shopee ads combined" },
+        ],
+        sectionsHeading: "Planning Rationale",
+        sections: [
+            {
+                title: "Business Challenge",
+                intro: "A new premium brand entering a category led by well-loved Japanese and Korean names.",
+                bullets: [
+                    "Awareness starts at zero while incumbents already own the 'light, non-sticky' message.",
+                    "A premium price means the plan has to earn consideration, not only reach - discount-led tactics would cheapen the launch.",
+                    "Sunscreen demand peaks from March to May, so the window for fame is short and the media has to be on air before the heat does.",
+                ],
+            },
+            {
+                title: "Audience & Insight",
+                bullets: [
+                    "Core audience: urban women 18-34 in HCMC and Hanoi who follow skincare creators and shop beauty on TikTok Shop and Shopee.",
+                    "Insight: most people apply sunscreen once in the morning and skip reapplying because it ruins makeup and feels sticky by noon.",
+                    "Message: 'Reapply without the redo' - a light UV milk that layers over makeup, which gives creators a natural demo to film.",
+                ],
+            },
+            {
+                title: "Channel Mix Rationale",
+                bullets: [
+                    "Online Video and Meta deliver mass reach fast and cost-efficiently during the launch burst, when 1+ reach matters most.",
+                    "TikTok gets an equal share to Online Video because it is where this audience discovers beauty and where the demo idea works best.",
+                    "Creators (KOL/KOC) carry proof and trust: a few hero KOLs for fame, many KOCs for real-routine reviews that feed commerce ads.",
+                    "Commerce ads and search stay smaller early and scale once demand exists, so money follows intent instead of chasing it.",
+                ],
+            },
+            {
+                title: "Budget Phasing & Flighting",
+                bullets: [
+                    "Tease (weeks 1-2, ~7%): seed creators and build early content before paid reach starts.",
+                    "Launch burst (weeks 3-6, ~45%): concentrate reach to cross the frequency threshold quickly instead of spreading thin.",
+                    "Sustain & convert (weeks 7-10, ~31%): pull back awareness media, retarget video viewers, and scale commerce ads on proven creatives.",
+                    "Mega-sale push (weeks 11-12, ~17%): stack commerce, search, and Meta around 5.5 to convert the demand the burst created.",
+                ],
+            },
+            {
+                title: "Measurement Framework",
+                bullets: [
+                    "One KPI per channel role, rolled up into awareness, consideration, and conversion targets agreed with the client before launch.",
+                    "A platform brand lift study in the burst phase measures ad recall and awareness, not only clicks.",
+                    "A weekly performance dashboard tracks delivery against plan, and a full post-buy evaluation closes the campaign with learnings for the next one.",
+                ],
+            },
+            {
+                title: "Test & Learn",
+                intro: "Three tests, each with a decision rule agreed up front.",
+                bullets: [
+                    "Creator-led vs brand-led creative on TikTok (70/30 split): if creator-led wins on cost per completed view by 20%+, shift the remaining brand-led budget.",
+                    "6-second vs 15-second video cuts: keep the cut with the better cost per 3+ reach for the sustain phase.",
+                    "Automated vs manual commerce bidding: move 10-15% of budget at the week-6 review toward whichever setup returns the higher ROAS.",
+                ],
+            },
+        ],
+        gallery: [
+            {
+                src: "/Media_Plan_Blueprint_Preview.jpg",
+                alt: "Media plan board showing the budget split by channel and a 12-week flighting chart",
+                caption: "The plan board: budget split by channel and the 12-week flighting chart.",
+                fit: "cover",
+                homepageOnly: true,
+            },
+        ],
+        assets: [
+            {
+                title: "Media Plan Spreadsheet",
+                href: "/Media_Plan_Blueprint.csv",
+                kind: "CSV",
+                note: "The full plan as a spreadsheet: channel roles, budget split, weekly flighting weights, and KPIs.",
+            },
+            {
+                title: "Planning Simulator",
+                href: "/projects/campaign-performance-dashboard",
+                kind: "Case Study",
+                note: "The forecasting tool I built to size budgets against KPI targets, with P10 / P50 / P90 ranges.",
+            },
+        ],
+        mediaPlan: {
+            budgetLabel: "5,000,000,000 VND",
+            totalWeeks: 12,
+            channels: [
+                { channel: "Online Video", share: 25, amount: "1.25B ₫", funnel: "Awareness", role: "Mass reach in the launch burst (YouTube, VOD)", kpi: "Reach 1+ / CPM" },
+                { channel: "TikTok", share: 25, amount: "1.25B ₫", funnel: "Awareness", role: "Discovery and talkability (TopView, in-feed, Spark Ads)", kpi: "VTR / cost per completed view" },
+                { channel: "Meta", share: 20, amount: "1.00B ₫", funnel: "Consideration", role: "Reach top-up, then video-viewer retargeting", kpi: "ThruPlay / CPV" },
+                { channel: "Commerce Ads", share: 15, amount: "0.75B ₫", funnel: "Conversion", role: "TikTok Shop and Shopee ads on proven creatives", kpi: "ROAS / new buyers" },
+                { channel: "Creators (KOL/KOC)", share: 10, amount: "0.50B ₫", funnel: "Consideration", role: "Proof and trust; content that feeds paid ads", kpi: "Engagement rate / SOV" },
+                { channel: "Search", share: 5, amount: "0.25B ₫", funnel: "Conversion", role: "Capture the brand demand the campaign creates", kpi: "CTR / CPC" },
+            ],
+            phases: [
+                { name: "Tease", weeks: "W1-2", span: 2, budgetShare: 7, focus: "Seed creators" },
+                { name: "Launch burst", weeks: "W3-6", span: 4, budgetShare: 45, focus: "Build reach fast" },
+                { name: "Sustain & convert", weeks: "W7-10", span: 4, budgetShare: 31, focus: "Retarget and scale commerce" },
+                { name: "Mega-sale push", weeks: "W11-12", span: 2, budgetShare: 17, focus: "Convert on 5.5" },
+            ],
+            flighting: [
+                { channel: "Creators (KOL/KOC)", weights: [3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2] },
+                { channel: "TikTok", weights: [1, 2, 3, 3, 3, 3, 2, 2, 2, 2, 3, 3] },
+                { channel: "Online Video", weights: [0, 0, 3, 3, 3, 3, 1, 1, 1, 1, 0, 0] },
+                { channel: "Meta", weights: [0, 1, 3, 3, 2, 2, 2, 2, 2, 2, 3, 3] },
+                { channel: "Commerce Ads", weights: [0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3] },
+                { channel: "Search", weights: [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3] },
+            ],
+            kpis: [
+                { stage: "Awareness", metric: "Reach 1+ / 3+ among core audience", target: "60% / 35%", measuredBy: "Platform reach reports" },
+                { stage: "Awareness", metric: "Ad recall lift", target: "+8 pts", measuredBy: "Brand lift study" },
+                { stage: "Consideration", metric: "Video completion rate", target: "≥25% TikTok · ≥30% YouTube", measuredBy: "Platform video metrics" },
+                { stage: "Consideration", metric: "Brand search uplift", target: "+30% vs baseline", measuredBy: "Google Trends, search volume" },
+                { stage: "Conversion", metric: "Commerce ROAS", target: "3.0x", measuredBy: "TikTok Shop, Shopee ads" },
+                { stage: "Conversion", metric: "New buyers in flight", target: "15,000", measuredBy: "Store back-end" },
+            ],
+        },
     },
 ];
 

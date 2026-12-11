@@ -49,12 +49,12 @@ export default function Projects() {
                             Featured <em className="italic font-light text-gradient">Projects & Campaigns.</em>
                         </h2>
                         <p className="text-[15px] text-slate leading-[1.8] mt-4 max-w-xl">
-                            Launches, growth engines, cultural campaigns, and website improvement - framed as business cases.
+                            Launches, growth engines, cultural campaigns, planning tools, and media plans - framed as business cases.
                         </p>
                     </div>
                     <div className="inline-flex items-center gap-3 rounded-full bg-[rgba(255,255,255,0.03)] border border-border/60 px-4 py-2.5 text-[12px] text-muted backdrop-blur-xl w-fit">
                         <FolderKanban className="w-4 h-4 text-purple-lt" />
-                        Five proof-driven case studies, each with its own role.
+                        Six proof-driven case studies, each with its own role.
                     </div>
                 </div>
             </ScrollReveal>

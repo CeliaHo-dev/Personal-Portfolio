@@ -19,6 +19,7 @@ Client: **Shiseido Vietnam**
 
 - Led media branding campaigns & proposals across 7 brands
 - Managed overall budget & KPI phasing aligned with marketing and media objectives
+- Built an in-house Meta x TikTok analytics & planning dashboard with a budget forecasting simulator (budget-to-delivery and KPI-to-budget modes), cutting weekly reporting from 14 hours to 2 for a 3-person team
 - Adapted WPPOpen -- an AI tool of WPP to streamline operational & daily tasks to work more effective
 
 **Integrated Media Planner | WPP Media | Jun'2023 -- Dec'2025**
@@ -74,7 +75,7 @@ Client: **L'oreal Groupe Vietnam** - **Luxury Division brands** (Lancôme, Kiehl
 
 **SKILLS & OTHERS INFORMATION**
 
-**Skills & Language: **MS Office, Intermediate Data Analysis & Reporting, Google Analytics, Looker Studio, Power BI, Media Buying, Media Planning, Google Ads Certification Professionals (Search, Video, Display), IELTS 7.5
+**Skills & Language: **MS Office, Intermediate Data Analysis & Reporting, Google Analytics, Looker Studio, Power BI, Media Planning (channel mix, budget allocation, flighting, reach & frequency, KPI frameworks), Media Buying, Budget Forecasting, Google Ads Certification Professionals (Search, Video, Display), IELTS 7.5
 
 ---
 

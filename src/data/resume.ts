@@ -34,15 +34,16 @@ export interface Certification {
 export const DATA = {
     name: "Duyen Ho",
     fullName: "Hồ Hào Duyên (Ms.)",
-    role: "Digital Marketing Enthusiast",
+    role: "Media Planning & Strategy",
     contact: {
         email: "duyenhoforwork@gmail.com",
         phone: "(+84) 947 892 845",
     },
     summary: "Project-led media planner turning commerce, brand, and conversion challenges into measurable growth across FMCG, beauty, and real estate.",
     marquee: [
-        'TikTok Commerce', 'Integrated Media Planning',
-        'Omnichannel Campaigns', 'Performance Marketing',
+        'Integrated Media Planning', 'Channel Mix & Budget Allocation',
+        'TikTok Commerce', 'Omnichannel Campaigns',
+        'Reach & Frequency Planning', 'Performance Marketing',
         'FMCG · Beauty · Real Estate', 'Project-Led Case Studies',
         'Data & BI Reporting', 'WPP Open AI Tools'
     ],
@@ -72,9 +73,10 @@ export const DATA = {
             bullets: [
                 "Led media branding campaigns & proposals across 7 brands.",
                 "Managed overall budget & KPI phasing aligned with marketing and media objectives.",
+                "Built an in-house Meta x TikTok analytics and planning dashboard with a budget forecasting simulator, cutting weekly reporting from 14 hours to 2 for a 3-person team.",
                 "Adapted WPPOpen - an AI tool of WPP to streamline operational & daily tasks to work more effectively."
             ],
-            badges: ["Strategy", "Budget Management", "AI Tools"],
+            badges: ["Strategy", "Budget Management", "Forecasting", "AI Tools"],
             caseStudy: {
                 href: "/projects/campaign-performance-dashboard",
                 label: "See the dashboard",
@@ -125,9 +127,9 @@ export const DATA = {
         }
     ],
     skills: [
-        { icon: "📊", title: "Media Planning & Buying", desc: "End-to-end strategic proposals and execution" },
+        { icon: "📊", title: "Media Planning & Strategy", desc: "Channel mix, budget allocation, flighting, reach & frequency, KPI frameworks" },
         { icon: "🛍️", title: "Performance & Commerce", desc: "TikTok Shop, D2C conversions, Mega Sales" },
-        { icon: "📈", title: "Data Analysis & BI", desc: "Looker Studio, Power BI, Advanced Excel" },
+        { icon: "📈", title: "Data, BI & Forecasting", desc: "Looker Studio, Power BI, Excel, budget forecasting tools" },
         { icon: "🤖", title: "AI & Automation", desc: "WPP Open AI, workflow streamlining" }
     ],
     awards: [

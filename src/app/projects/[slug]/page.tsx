@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, ExternalLink, FileImage, FileText, MonitorPlay, Play } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import MediaPlanBoard from "@/components/MediaPlanBoard";
 import { PROJECTS, PROJECTS_BY_SLUG } from "@/data/projects";
 
 const getSurfaceClass = (surface?: "default" | "light" | "brand-red") => {
@@ -73,8 +74,9 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
         notFound();
     }
 
-    const heroMedia = project.gallery?.find((item) => !item.homepageOnly) ?? project.gallery?.[0];
-    const supportingGallery = project.gallery?.filter((item) => item !== heroMedia) ?? [];
+    // Projects with a live media plan board show the board itself instead of its homepage preview image.
+    const heroMedia = project.gallery?.find((item) => !item.homepageOnly) ?? (project.mediaPlan ? undefined : project.gallery?.[0]);
+    const supportingGallery = project.gallery?.filter((item) => item !== heroMedia && !(project.mediaPlan && item.homepageOnly)) ?? [];
 
     return (
         <article>
@@ -201,9 +203,18 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                 </div>
             ) : null}
 
+            {project.mediaPlan ? (
+                <div className="mt-14">
+                    <h2 className="text-[14px] font-semibold text-slate uppercase tracking-[1.6px] mb-6">
+                        The Plan
+                    </h2>
+                    <MediaPlanBoard plan={project.mediaPlan} />
+                </div>
+            ) : null}
+
             <div className="mt-14">
                 <h2 className="text-[14px] font-semibold text-slate uppercase tracking-[1.6px] mb-6">
-                    Key Outcomes
+                    {project.resultsHeading ?? "Key Outcomes"}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                     {project.results.map((result) => (
@@ -227,7 +238,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
 
             <div className="mt-14">
                 <h2 className="text-[14px] font-semibold text-slate uppercase tracking-[1.6px] mb-6">
-                    How It Was Solved
+                    {project.sectionsHeading ?? "How It Was Solved"}
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                     {project.sections.map((section) => (
